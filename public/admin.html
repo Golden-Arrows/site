@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin | Golden Arrows</title>
+<meta name="theme-color" content="#060b16">
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:opsz,wght@14..32,400..700&family=Marcellus&display=swap">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+<script type="module" src="/admin.js"></script>
+</head>
+<body>
+<header class="bar"><div class="container top">
+  <a class="brand" href="/"><img src="/logo.webp" alt="Golden Arrows, Hack Club CTF" width="164" height="34"></a>
+  <nav aria-label="Admin"><a href="/">View site</a><button class="plain" id="logout" type="button" hidden>Sign out</button></nav>
+</div></header>
+<main class="container">
+  <form class="login" id="login" hidden>
+    <h1>Sign in</h1>
+    <label for="password">Team password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Sign in</button>
+    <p class="note" id="login-note" role="alert"></p>
+  </form>
+  <div id="desk" hidden>
+    <div class="tabs" id="tabs"></div>
+    <div class="desk">
+      <aside id="side"><button class="btn quiet" id="add" type="button"></button><ul class="list" id="items"></ul></aside>
+      <form id="editor" novalidate></form>
+    </div>
+  </div>
+</main>
+</body>
+</html>

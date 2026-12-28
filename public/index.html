@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Arrows</title>
+<meta name="description" content="Golden Arrows is a capture the flag team. See who we are, read our writeups and see where we placed.">
+<meta name="theme-color" content="#060b16">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" as="image" href="/frames/00.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:opsz,wght@14..32,400..700&family=Marcellus&family=VT323&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/nav.js"></script>
+<script type="module" src="/foot.js"></script>
+<script type="module" src="/flight.js"></script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="bar"><div class="container top"><a class="brand" href="/"><img src="/logo.webp" alt="Golden Arrows, Hack Club CTF" width="164" height="34"></a><nav aria-label="Main"><a href="/#writeups" data-needs="writeups" hidden>Writeups</a><a href="/#team" data-needs="members" hidden>Team</a><a href="/#results" data-needs="results" hidden>Results</a><a class="wide" href="/#learn">What we do</a><a href="/#join">Join</a></nav></div></header>
+<main>
+  <section class="flight" id="flight">
+    <div class="stage">
+      <canvas id="arrow" role="img" aria-label="A golden arrow that turns towards you as you scroll"></canvas>
+      <noscript><img class="still" src="/frames/00.webp" alt="A golden arrow"></noscript>
+      <div class="title" id="opening">
+        <h1 id="headline">Golden Arrows</h1>
+        <p id="intro">We’re a capture the flag team. We break things on purpose, then write down how.</p>
+        <p id="contact" hidden><a class="btn" id="contact-link"></a></p>
+      </div>
+      <p class="caption" id="closing">Someone hides a flag. <span>We go and get it.</span></p>
+    </div>
+  </section>
+  <section class="colours" id="name">
+    <canvas id="wings" role="img" aria-label="Gold pilot's wings with an arrow through a blue shield"></canvas>
+    <h2>The name comes with wings.</h2>
+    <p>No. 17 Squadron of the Indian Air Force has been the Golden Arrows since long before us. It was raised at Ambala in 1951, and today it flies the Rafale. We borrowed the name, so we try to earn it.</p>
+  </section>
+  <section class="container block" id="writeups" hidden>
+    <h2>Mission reports <span>How we got in, step by step.</span></h2>
+    <ol class="tiles" id="writeup-list"></ol>
+  </section>
+  <section class="container block" id="team" hidden>
+    <h2>The squadron <span>Who flies what.</span></h2>
+    <ul class="people" id="member-list"></ul>
+  </section>
+  <section class="container block" id="results" hidden>
+    <h2>Battle honours <span>Where we finished.</span></h2>
+    <ol class="scores" id="result-list"></ol>
+  </section>
+  <section class="container block" id="learn">
+    <h2>What we do <span>CTF means capture the flag. It’s a scavenger hunt on a computer, and it’s all legal.</span></h2>
+    <ol class="orders">
+      <li><h3>They hide a flag</h3><p>It’s a short secret like <code>flag{something}</code>, tucked inside a website, a file or a program.</p></li>
+      <li><h3>We go looking</h3><p>We check where normal visitors don’t: the page’s code, hidden files, odd settings.</p></li>
+      <li><h3>We hand it in</h3><p>The flag proves we got in and scores the points. Then we write down how.</p></li>
+    </ol>
+  </section>
+  <section class="container block" id="ribbons">
+    <h2>Our ribbons <span>Six kinds of challenge. We wear the colours of the ones we solve.</span></h2>
+    <ul class="kinds">
+      <li><i class="ribbon web" aria-hidden="true"></i><h3>Web</h3><p>Break websites: logins, cookies, hidden pages, leaky APIs.</p></li>
+      <li><i class="ribbon crypto" aria-hidden="true"></i><h3>Crypto</h3><p>Crack codes: homemade encryption, weak keys, bad randomness.</p></li>
+      <li><i class="ribbon pwn" aria-hidden="true"></i><h3>Pwn</h3><p>Break programs that trust whatever you type into them.</p></li>
+      <li><i class="ribbon reverse" aria-hidden="true"></i><h3>Reverse</h3><p>Take a program apart to find what it’s hiding.</p></li>
+      <li><i class="ribbon forensics" aria-hidden="true"></i><h3>Forensics</h3><p>Dig through images, disks and network captures.</p></li>
+      <li><i class="ribbon misc" aria-hidden="true"></i><h3>Misc</h3><p>Everything else that’s weird and fun.</p></li>
+    </ul>
+  </section>
+  <section class="container block" id="join">
+    <div class="target">
+      <div class="target-text"><h2>Want to fly with us?</h2><p>Applications open soon. Until then, come and say hi in #ctf.</p><a class="btn" href="https://hackclub.com/slack">Join the Hack Club Slack</a></div>
+      <svg viewBox="0 0 800 800" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d79c"/><stop offset="1" stop-color="#a87a35"/></linearGradient></defs><circle cx="400" cy="400" r="396" fill="#13203a"/><circle cx="400" cy="400" r="316" fill="#080e1b"/><circle cx="400" cy="400" r="236" fill="#1c2d50"/><circle cx="400" cy="400" r="156" fill="#080e1b"/><circle cx="400" cy="400" r="76" fill="url(#gold)"/></svg>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <canvas class="foot-art" id="footart" aria-hidden="true"></canvas>
+  <div class="foot-in">
+    <h2 class="foot-h">a project by the community of <a href="https://hackclub.com">Hack Club</a></h2>
+    <p class="foot-blurb">Hack Club is a 501(c)(3) nonprofit and network of 60k+ technical high schoolers. We believe you learn best by building, and here that means learning how things <em>break</em>.</p>
+    <div class="foot-cols">
+      <div>
+        <h3>team</h3>
+        <a href="/#writeups" data-needs="writeups" hidden>writeups</a>
+        <a href="/#team" data-needs="members" hidden>squadron</a>
+        <a href="/#results" data-needs="results" hidden>results</a>
+        <a href="/#learn">what we do</a>
+        <a href="/#join">join</a>
+        <a href="/admin">admin</a>
+      </div>
+      <div>
+        <h3>resources</h3>
+        <a href="https://hackclub.com/slack">join the Slack</a>
+        <a href="https://hackclub.com/conduct">code of conduct</a>
+      </div>
+      <div>
+        <h3>hack club</h3>
+        <a href="https://hackclub.com/philosophy">philosophy</a>
+        <a href="https://hackclub.com/team">our team</a>
+        <a href="https://hackclub.com/philanthropy">donate</a>
+        <a href="https://forms.hackclub.com/ctf">apply to CTF team</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="sig"><span>┤</span> made by Hack Clubbers for <a href="https://hackclub.com">Hack Club</a> with <em>&lt;3</em> <span>├</span></p>
+      <p class="foot-note">Only hack what you're allowed to hack.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
