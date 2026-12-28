@@ -2,6 +2,6 @@
   "name": "golden-arrows",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "live": "git add published.json && git commit -m 'Update team and writeups' -- published.json && git pull --rebase --autostash && git push" },
   "engines": { "node": ">=20.12" }
 }

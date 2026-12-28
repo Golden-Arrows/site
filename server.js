@@ -7,6 +7,7 @@ import { dirname, extname, join } from 'node:path'
 const root = import.meta.dirname
 const envFile = join(root, '.env')
 const dataFile = process.env.DATA_FILE || join(root, 'data/content.json')
+const publishedFile = process.env.DATA_FILE ? `${process.env.DATA_FILE}.published` : join(root, 'published.json')
 const port = Number(process.env.PORT) || 4560
 const host = process.env.HOST || '127.0.0.1'
 const readOnly = Boolean(process.env.VERCEL)
@@ -31,12 +32,12 @@ const fields = {
 }
 const needed = { writeups: 'title', members: 'handle', results: 'event', site: 'headline' }
 
-const seed = {
-  site: { headline: 'Golden Arrows', intro: 'An Ethical Hacking Capture the Flag team', contact: '', contactLabel: '' },
-  writeups: [], members: [], results: []
-}
+const seed = JSON.parse(readFileSync(new URL('./published.json', import.meta.url), 'utf8'))
 if (!readOnly) mkdirSync(dirname(dataFile), { recursive: true })
-let db = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) : seed
+let db = !readOnly && existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) : seed
+
+const published = content => JSON.stringify({ ...content, writeups: content.writeups.filter(w => !w.draft) }, null, 2) + '\n'
+if (!readOnly) writeFileSync(publishedFile, published(db))
 
 let queue = Promise.resolve()
 function commit(change) {
@@ -46,6 +47,7 @@ function commit(change) {
     await writeFile(`${dataFile}.tmp`, JSON.stringify(next, null, 2))
     await rename(`${dataFile}.tmp`, dataFile)
     db = next
+    await writeFile(publishedFile, published(next))
     return result
   })
   queue = job.catch(() => {})

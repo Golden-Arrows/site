@@ -1,0 +1,20 @@
+{
+  "site": {
+    "headline": "Golden Arrows",
+    "intro": "An Ethical Hacking Capture the Flag team",
+    "contact": "",
+    "contactLabel": ""
+  },
+  "writeups": [],
+  "members": [
+    {
+      "id": "908639a2-0dae-4335-ac72-f558aff0ebe9",
+      "handle": "hridhaan",
+      "role": "Captain",
+      "plays": "web, misc",
+      "url": "",
+      "photo": ""
+    }
+  ],
+  "results": []
+}

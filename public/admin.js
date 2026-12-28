@@ -243,7 +243,7 @@ $('editor').addEventListener('submit', event => {
         : current.id ? await call('PUT', `/api/admin/${kind}/${current.id}`, values)
         : await call('POST', `/api/admin/${kind}`, values)
       await reload(saved.id)
-      say(saved.draft ? 'Saved as a draft.' : 'Saved. It’s on the site now.')
+      say(saved.draft ? 'Saved as a draft.' : 'Saved. Run “npm run live” to put it on the live site.')
     } finally { save.disabled = false }
   })
 })

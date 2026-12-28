@@ -14,6 +14,12 @@ Open http://localhost:4560.
 
 The first run makes an admin password and saves it in `.env`. Sign in at `/admin` to add writeups, members and results. They are saved in `data/content.json`. Both files stay out of git.
 
+Each save also updates `published.json`, which leaves out drafts. The live site reads that file. To send your changes to the live site:
+
+```
+npm run live
+```
+
 ## Settings
 
 | Name | What it does | Default |
