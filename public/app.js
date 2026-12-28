@@ -43,7 +43,25 @@ const medal = place => {
 }
 
 const writeup = w => box(`/writeups/${w.slug}`, 'tile', ribbons(w.category), el('small', '', list(w.category, w.difficulty && w.difficulty.toLowerCase())), el('strong', '', w.title), el('span', 'from', list(w.event, w.points && `${w.points} points`, w.author && `by ${w.author}`)), el('span', 'when', nice(w.date)))
-const person = m => box(m.url, 'person', ribbons(m.plays), el('strong', '', m.handle), el('span', '', m.plays))
+const home = { api: 'web', malware: 'reverse', network: 'forensics', osint: 'misc', cloud: 'misc' }
+
+function crew(members) {
+  const teams = {}
+  for (const member of members) {
+    const found = trades.filter(([, match]) => match.test(member.plays || '')).map(([name]) => home[name] || name)
+    for (const skill of new Set(found.length ? found : ['misc'])) (teams[skill] ||= []).push(member)
+  }
+  for (const spot of document.querySelectorAll('[data-skill]')) {
+    const names = teams[spot.dataset.skill] || []
+    spot.replaceChildren(...names.map(member => {
+      const item = el('li')
+      item.append(box(member.url, '', member.handle))
+      return item
+    }))
+    if (!names.length) spot.append(el('li', 'open', 'Open spot'))
+  }
+}
+
 const score = r => box(r.url, 'score', medal(r.place || '?'), el('span', '', r.event), el('small', '', nice(r.date)))
 
 const list = (...parts) => parts.filter(Boolean).join(', ')
@@ -82,9 +100,8 @@ async function show() {
   }
   fill('writeup-list', writeups, 'No reports yet. The first one is on its way.', writeup)
   filters(writeups)
-  document.getElementById('team').hidden = !members.length
   document.getElementById('results').hidden = !results.length
-  fill('member-list', members, '', person)
+  crew(members)
   fill('result-list', results, '', score)
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView()
 }
