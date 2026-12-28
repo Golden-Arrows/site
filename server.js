@@ -181,11 +181,17 @@ async function api(req, path) {
 
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' }
 const pages = { '/': 'index.html', '/admin': 'admin.html' }
+// Vercel only packs files that are named in full here.
+const html = {
+  'index.html': readFileSync(new URL('./public/index.html', import.meta.url)),
+  'admin.html': readFileSync(new URL('./public/admin.html', import.meta.url)),
+  'writeup.html': readFileSync(new URL('./public/writeup.html', import.meta.url))
+}
 
 async function page(path) {
   const name = pages[path] || (/^\/writeups\/[\w-]+$/.test(path) ? 'writeup.html' : /^\/[\w-]+\.(css|js|svg)$/.test(path) ? path.slice(1) : path === '/logo.webp' || path === '/be-a-real-hacker.png' ? path.slice(1) : /^\/flight\/\d\d\.webp$/.test(path) ? path.slice(1) : null)
   if (!name) return null
-  const body = await readFile(join(root, 'public', name)).catch(() => null)
+  const body = html[name] || await readFile(join(root, 'public', name)).catch(() => null)
   return body && { body, type: types[extname(name)] }
 }
 
