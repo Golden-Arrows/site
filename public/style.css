@@ -33,6 +33,7 @@ h2 { font-size: var(--text-section); font-weight: 400; line-height: 1.12; }
 .title { transition: opacity 260ms var(--ease-out) 160ms, transform 420ms var(--ease-in) 100ms; }
 .title.gone { opacity: 0; transform: translateY(-50%) scale(0.94); }
 .title h1 { max-width: none; font-size: clamp(2.5rem, 8.2vw, 7.5rem); font-weight: 400; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
+.we { display: block; margin-bottom: var(--space-sm); font-size: 0.4em; line-height: 1.1; color: var(--color-accent); }
 .title p { max-width: 34ch; margin: var(--space-md) auto 0; font-size: clamp(1.125rem, 1.5vw, 1.4375rem); font-weight: 500; line-height: 1.35; color: var(--color-ink-2); text-wrap: balance; }
 .caption { margin: 0; transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); font-family: var(--font-display); font-size: clamp(1.875rem, 4.2vw, 3.75rem); line-height: 1.15; opacity: 0; }
 .caption:not(.here) { transform: translateY(calc(-50% + 24px)); }
