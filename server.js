@@ -31,7 +31,7 @@ const fields = {
 const needed = { writeups: 'title', members: 'handle', results: 'event', site: 'headline' }
 
 const seed = {
-  site: { headline: 'Golden Arrows', intro: 'We’re a capture the flag team. We break things on purpose, then write down how.', contact: '', contactLabel: '' },
+  site: { headline: 'Golden Arrows', intro: 'An Ethical Hacking Capture the Flag team. We break things on purpose, then write down how.', contact: '', contactLabel: '' },
   writeups: [], members: [], results: []
 }
 mkdirSync(dirname(dataFile), { recursive: true })
