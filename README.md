@@ -25,4 +25,4 @@ The first run makes an admin password and saves it in `.env`. Sign in at `/admin
 
 ## The 3D arrow and wings
 
-The frames in `public/frames` and `public/wings` are rendered from the scenes in `render/`.
+The frames in `public/flight` and `public/wings` are rendered from the scenes in `render/`.

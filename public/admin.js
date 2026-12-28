@@ -3,10 +3,37 @@ import { render } from './markdown.js'
 const $ = id => document.getElementById(id)
 const today = () => new Date().toLocaleDateString('en-CA')
 
+const kindsOf = ['Web', 'Crypto', 'Pwn', 'Reverse', 'Forensics', 'OSINT', 'Network', 'API', 'Cloud', 'Malware', 'Misc']
+const starter = `## The challenge
+
+What you were given, and what it asked for.
+
+## What I noticed
+
+The first odd thing you saw.
+
+## Getting in
+
+1. First step
+2. Next step
+
+\`\`\`
+paste commands or code here
+\`\`\`
+
+## The flag
+
+\`flag{...}\`
+
+## What I learned
+
+How it could be fixed.
+`
+
 const kinds = {
   writeups: {
     label: 'Writeups', one: 'writeup', name: 'title', detail: w => w.draft ? 'Draft' : w.date,
-    fields: [['title', 'Title', 'wide'], ['event', 'CTF'], ['category', 'Category'], ['author', 'Author'], ['date', 'Date', 'date'], ['body', 'Writeup', 'body'], ['draft', 'Keep as a draft (hidden from visitors)', 'check']],
+    fields: [['title', 'Title', 'wide'], ['event', 'CTF'], ['category', 'Category', kindsOf], ['difficulty', 'Difficulty', ['Easy', 'Medium', 'Hard']], ['points', 'Points (optional)'], ['author', 'Author'], ['date', 'Date', 'date'], ['link', 'Challenge link (optional)', 'url'], ['body', 'Writeup', 'body'], ['draft', 'Keep as a draft (hidden from visitors)', 'check']],
     fresh: () => ({ date: today(), draft: true })
   },
   members: {
@@ -106,10 +133,47 @@ function drawSide() {
 
 const say = text => { const note = $('note'); if (note) note.textContent = text }
 
+function toolbar(input) {
+  const put = (before, after, sample) => {
+    const { selectionStart: from, selectionEnd: to, value } = input
+    const chosen = value.slice(from, to) || sample
+    input.focus()
+    input.setRangeText(before + chosen + after, from, to, 'end')
+    input.setSelectionRange(from + before.length, from + before.length + chosen.length)
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  }
+  const block = (before, after, sample) => {
+    const text = input.value.slice(0, input.selectionStart)
+    put((!text || text.endsWith('\n\n') ? '' : text.endsWith('\n') ? '\n' : '\n\n') + before, after, sample)
+  }
+  const tools = {
+    Heading: () => block('## ', '\n\n', 'Heading'),
+    Bold: () => put('**', '**', 'bold text'),
+    Code: () => put('`', '`', 'code'),
+    'Code block': () => block('```\n', '\n```\n\n', 'paste code here'),
+    List: () => block('- ', '\n', 'First point'),
+    Link: () => put('[', '](https://)', 'link text'),
+    Image: () => put('![', '](https://)', 'what the picture shows'),
+    'Fill in the outline': () => { if (input.value.trim()) return say('Clear the writeup first, so the outline doesn’t replace your text.'); put('', '', starter) }
+  }
+  return el('div', { className: 'tools', role: 'group', ariaLabel: 'Formatting' }, ...Object.entries(tools).map(([name, action]) => {
+    const button = el('button', { type: 'button', textContent: name })
+    button.addEventListener('click', action)
+    return button
+  }))
+}
+
 function field([name, label, type = '']) {
   const id = `f-${name}`
   const value = current[name] ?? ''
   const tag = el('label', { htmlFor: id, textContent: label })
+  if (Array.isArray(type)) {
+    const match = type.find(option => option.toLowerCase() === String(value).toLowerCase())
+    const options = match || !value ? type : [value, ...type]
+    const select = el('select', { id, name }, el('option', { value: '', textContent: 'Choose one' }), ...options.map(option => el('option', { value: option, textContent: option })))
+    select.value = match || value
+    return el('div', { className: 'field' }, tag, select)
+  }
   if (type === 'check') return el('div', { className: 'field check' }, el('input', { id, name, type: 'checkbox', checked: Boolean(value) }), tag)
   if (type === 'body') {
     const input = el('textarea', { id, name, value, spellcheck: true })
@@ -117,7 +181,7 @@ function field([name, label, type = '']) {
     const draw = () => { preview.innerHTML = render(input.value) || '<p>Type on the left. Use ## for headings and ``` around code.</p>' }
     input.addEventListener('input', draw)
     draw()
-    return el('div', { className: 'write' }, el('div', { className: 'field' }, tag, input), el('div', { className: 'field' }, el('strong', { textContent: 'Preview' }), preview))
+    return el('div', { className: 'write' }, toolbar(input), el('div', { className: 'field' }, tag, input), el('div', { className: 'field' }, el('strong', { textContent: 'Preview' }), preview))
   }
   const input = el('input', { id, name, type: type.includes('date') ? 'date' : 'text', value })
   if (type.includes('url')) input.placeholder = 'https://'

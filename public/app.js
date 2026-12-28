@@ -42,11 +42,31 @@ const medal = place => {
   return node
 }
 
-const writeup = w => box(`/writeups/${w.slug}`, 'tile', ribbons(w.category), el('small', '', w.category), el('strong', '', w.title), el('span', 'from', list(w.event, w.author && `by ${w.author}`)), el('span', 'when', nice(w.date)))
+const writeup = w => box(`/writeups/${w.slug}`, 'tile', ribbons(w.category), el('small', '', list(w.category, w.difficulty && w.difficulty.toLowerCase())), el('strong', '', w.title), el('span', 'from', list(w.event, w.points && `${w.points} points`, w.author && `by ${w.author}`)), el('span', 'when', nice(w.date)))
 const person = m => box(m.url, 'person', ribbons(m.plays), el('strong', '', m.handle), el('span', '', m.plays))
 const score = r => box(r.url, 'score', medal(r.place || '?'), el('span', '', r.event), el('small', '', nice(r.date)))
 
 const list = (...parts) => parts.filter(Boolean).join(', ')
+
+const group = w => (w.category || 'Misc').trim().toLowerCase()
+
+function filters(writeups) {
+  const names = [...new Set(writeups.map(group))].sort()
+  const bar = document.getElementById('filters')
+  bar.hidden = names.length < 2
+  const buttons = ['all', ...names].map(name => {
+    const button = el('button', '', name[0].toUpperCase() + name.slice(1))
+    button.type = 'button'
+    button.setAttribute('aria-pressed', name === 'all')
+    button.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed', other === button)
+      document.getElementById('writeup-list').replaceChildren()
+      fill('writeup-list', writeups.filter(w => name === 'all' || group(w) === name), '', writeup)
+    })
+    return button
+  })
+  bar.replaceChildren(...buttons)
+}
 
 async function show() {
   const response = await fetch('/api/content')
@@ -60,8 +80,8 @@ async function show() {
     link.textContent = site.contactLabel || 'Contact us'
     document.getElementById('contact').hidden = false
   }
-  fill('writeup-list', writeups, 'Nothing published yet.', writeup)
-  document.getElementById('writeups').hidden = !writeups.length
+  fill('writeup-list', writeups, 'No reports yet. The first one is on its way.', writeup)
+  filters(writeups)
   document.getElementById('team').hidden = !members.length
   document.getElementById('results').hidden = !results.length
   fill('member-list', members, '', person)
@@ -70,6 +90,5 @@ async function show() {
 }
 
 show().catch(() => {
-  document.getElementById('writeups').hidden = false
   document.getElementById('writeup-list').replaceChildren(el('li', 'empty', 'This could not be loaded. Refresh to try again.'))
 })

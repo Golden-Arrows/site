@@ -23,7 +23,7 @@ if (!password) throw new Error('ADMIN_PASSWORD is empty. Set it in .env')
 const sessionKey = createHash('sha256').update(`${password}|${process.env.SESSION_SECRET || randomUUID()}`).digest()
 
 const fields = {
-  writeups: { title: 120, event: 120, category: 40, author: 80, date: 'date', body: 200000, draft: 'boolean' },
+  writeups: { title: 120, event: 120, category: 40, difficulty: 20, points: 20, link: 'url', author: 80, date: 'date', body: 200000, draft: 'boolean' },
   members: { handle: 60, plays: 120, url: 'url' },
   results: { event: 120, place: 60, date: 'date', url: 'url' },
   site: { headline: 80, intro: 240, contact: 'url', contactLabel: 40 }
@@ -177,11 +177,11 @@ async function api(req, path) {
   })
 }
 
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp' }
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' }
 const pages = { '/': 'index.html', '/admin': 'admin.html' }
 
 async function page(path) {
-  const name = pages[path] || (/^\/writeups\/[\w-]+$/.test(path) ? 'writeup.html' : /^\/[\w-]+\.(css|js|svg)$/.test(path) ? path.slice(1) : path === '/logo.webp' ? 'logo.webp' : /^\/(frames|wings)\/\d\d\.webp$/.test(path) ? path.slice(1) : null)
+  const name = pages[path] || (/^\/writeups\/[\w-]+$/.test(path) ? 'writeup.html' : /^\/[\w-]+\.(css|js|svg)$/.test(path) ? path.slice(1) : path === '/logo.webp' || path === '/be-a-real-hacker.png' ? path.slice(1) : /^\/(flight|wings)\/\d\d\.webp$/.test(path) ? path.slice(1) : null)
   if (!name) return null
   const body = await readFile(join(root, 'public', name)).catch(() => null)
   return body && { body, type: types[extname(name)] }

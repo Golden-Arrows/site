@@ -7,8 +7,8 @@
 .login h1 { margin-bottom: var(--space-md); }
 .login .btn { margin-top: var(--space-xs); }
 label { font-weight: 500; }
-input:not([type="checkbox"]), textarea { width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); color-scheme: dark; }
-input:hover, textarea:hover { border-color: var(--color-ink-2); }
+input:not([type="checkbox"]), textarea, select { width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); color-scheme: dark; }
+input:hover, textarea:hover, select:hover { border-color: var(--color-ink-2); }
 textarea { min-height: 30rem; resize: vertical; font-family: var(--font-outlier); font-size: var(--text-sm); line-height: 1.6; }
 input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--color-accent); }
 .note { min-height: 1.55em; color: var(--color-accent); }
@@ -29,6 +29,9 @@ input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var
 .field { display: grid; gap: var(--space-xs); align-content: start; min-width: 0; }
 .field.check { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-sm); min-height: 44px; }
 .write { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+.tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.tools button { min-height: 40px; padding: 0 var(--space-sm); border: 1px solid var(--color-rule); border-radius: 4px; background: var(--color-paper-2); color: var(--color-ink-2); cursor: pointer; }
+.tools button:hover { border-color: var(--color-accent); color: var(--color-ink); }
 .preview { max-height: 30rem; margin: 0; overflow: auto; overflow-wrap: anywhere; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
 .actions .note { flex: 1 1 10rem; }
