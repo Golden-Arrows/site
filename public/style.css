@@ -25,7 +25,7 @@ h2 { font-size: var(--text-section); font-weight: 400; line-height: 1.12; }
 
 .flight { height: 190vh; margin-top: -52px; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: clip; background: var(--color-paper); }
-#arrow, #wings { mix-blend-mode: screen; }
+#arrow { mix-blend-mode: screen; }
 #arrow { position: absolute; inset: 0; width: 100%; height: 100%; }
 .title, .caption { position: absolute; inset-inline: 0; padding-inline: var(--gutter); text-align: center; }
 #arrow { z-index: 2; pointer-events: none; }
@@ -40,10 +40,6 @@ h2 { font-size: var(--text-section); font-weight: 400; line-height: 1.12; }
 .caption.here { opacity: 1; transition: opacity 520ms var(--ease-out) 720ms, transform 700ms var(--ease-out) 720ms; }
 .caption span { display: inline-block; color: var(--color-accent); }
 
-.colours { padding: var(--section-gap-s) var(--gutter) 0; text-align: center; }
-#wings { display: block; width: min(100%, 980px); aspect-ratio: 2; margin-inline: auto; }
-.colours h2 { font-size: clamp(2rem, 4.6vw, 4rem); }
-.colours p { max-width: 54ch; margin: var(--space-lg) auto 0; font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); text-wrap: pretty; }
 
 .filters { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
 .filters button { min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-trim); border-radius: 4px; background: none; color: var(--color-ink-2); cursor: pointer; }
@@ -106,7 +102,7 @@ a.tile:hover, a.person:hover, a.score:hover { border-color: var(--color-accent);
 .kinds .ribbon { display: block; width: 132px; height: 40px; margin-bottom: var(--space-md); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .colours h2, .colours p, .block h2, .tiles li, .people li, .scores li, .orders li, .kinds li, .target { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .block h2, .tiles li, .people li, .scores li, .orders li, .kinds li, .target { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
     @keyframes rise { from { opacity: 0; translate: 0 48px; } }
   }
 }

@@ -23,6 +23,6 @@ The first run makes an admin password and saves it in `.env`. Sign in at `/admin
 | `DATA_FILE` | Where content is saved | `data/content.json` |
 | `ADMIN_PASSWORD` | Password for `/admin` | made on first run |
 
-## The 3D arrow and wings
+## The 3D arrow
 
-The frames in `public/flight` and `public/wings` are rendered from the scenes in `render/`.
+The frames in `public/flight` are rendered from the scene in `render/`.
