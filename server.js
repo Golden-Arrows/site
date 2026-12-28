@@ -191,7 +191,7 @@ const html = {
 async function page(path) {
   const name = pages[path] || (/^\/writeups\/[\w-]+$/.test(path) ? 'writeup.html' : /^\/[\w-]+\.(css|js|svg)$/.test(path) ? path.slice(1) : path === '/logo.webp' || path === '/be-a-real-hacker.png' ? path.slice(1) : /^\/flight\/\d\d\.webp$/.test(path) ? path.slice(1) : null)
   if (!name) return null
-  const body = html[name] || await readFile(join(root, 'public', name)).catch(() => null)
+  const body = (readOnly && html[name]) || await readFile(join(root, 'public', name)).catch(() => null)
   return body && { body, type: types[extname(name)] }
 }
 
