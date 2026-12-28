@@ -1,6 +1,6 @@
 # Golden Arrows
 
-The site of Golden Arrows, Hack Club's CTF team. A project by the community of Hack Club.
+The site of Golden Arrows, the CTF Team of the Hack Club.
 
 ## Run it
 
