@@ -1,0 +1,8 @@
+# Add yourself on a new line at the bottom, like this:
+# name | link | what you solve
+#
+# The link must start with https://
+# Skills: web, crypto, pwn, reverse, forensics, misc
+# Then press "Commit changes" and "Propose changes".
+
+hridhaan | https://github.com/hridhaan-s | web, misc

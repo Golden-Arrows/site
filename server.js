@@ -26,7 +26,7 @@ const sessionKey = createHash('sha256').update(`${password}|${process.env.SESSIO
 
 const fields = {
   writeups: { title: 120, event: 120, category: 40, difficulty: 20, points: 20, link: 'url', author: 80, date: 'date', body: 200000, draft: 'boolean' },
-  members: { handle: 60, role: 60, badge: 40, plays: 120, url: 'url', photo: 'url' },
+  members: { handle: 60, plays: 120, url: 'url' },
   results: { event: 120, place: 60, date: 'date', url: 'url' },
   site: { headline: 80, intro: 240, contact: 'url', contactLabel: 40 }
 }
@@ -110,10 +110,19 @@ function slugFor(title, taken) {
 }
 
 const newest = list => [...list].sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+function team() {
+  const listed = readFileSync(new URL('./team.txt', import.meta.url), 'utf8').split(/\r?\n/).filter(line => line.trim() && !line.trim().startsWith('#')).map(line => {
+    const [handle = '', url = '', plays = ''] = line.split('|').map(part => part.trim())
+    return { handle: handle.slice(0, 60), url: /^https?:\/\/\S+$/i.test(url) ? url : '', plays: plays.slice(0, 120) }
+  }).filter(member => member.handle)
+  const names = new Set(listed.map(member => member.handle.toLowerCase()))
+  return [...listed, ...db.members.filter(member => !names.has(member.handle.toLowerCase()))]
+}
+
 const visible = () => ({
   site: db.site,
   writeups: newest(db.writeups.filter(w => !w.draft)).map(({ body, draft, ...rest }) => rest),
-  members: db.members,
+  members: team(),
   results: newest(db.results)
 })
 

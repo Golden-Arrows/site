@@ -20,6 +20,16 @@ Each save also updates `published.json`, which leaves out drafts. The live site 
 npm run live
 ```
 
+## Join the team list
+
+Add a line to [`team.txt`](https://github.com/Golden-Arrows/site/edit/main/team.txt) with your name, your link and what you solve:
+
+```
+name | https://github.com/you | web, crypto
+```
+
+GitHub turns it into a pull request. Your name shows up on the site once it is merged.
+
 ## Settings
 
 | Name | What it does | Default |
