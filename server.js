@@ -9,9 +9,10 @@ const envFile = join(root, '.env')
 const dataFile = process.env.DATA_FILE || join(root, 'data/content.json')
 const port = Number(process.env.PORT) || 4560
 const host = process.env.HOST || '127.0.0.1'
+const readOnly = Boolean(process.env.VERCEL)
 const sessionMs = 12 * 60 * 60 * 1000
 
-if (!process.env.ADMIN_PASSWORD) {
+if (!process.env.ADMIN_PASSWORD && !readOnly) {
   if (!existsSync(envFile)) {
     writeFileSync(envFile, `ADMIN_PASSWORD=${randomBytes(9).toString('base64url')}\nSESSION_SECRET=${randomBytes(32).toString('hex')}\n`, { mode: 0o600 })
     console.log('Made an admin password. It is in the .env file.')
@@ -19,7 +20,7 @@ if (!process.env.ADMIN_PASSWORD) {
   process.loadEnvFile(envFile)
 }
 const password = process.env.ADMIN_PASSWORD
-if (!password) throw new Error('ADMIN_PASSWORD is empty. Set it in .env')
+if (!password && !readOnly) throw new Error('ADMIN_PASSWORD is empty. Set it in .env')
 const sessionKey = createHash('sha256').update(`${password}|${process.env.SESSION_SECRET || randomUUID()}`).digest()
 
 const fields = {
@@ -34,7 +35,7 @@ const seed = {
   site: { headline: 'Golden Arrows', intro: 'An Ethical Hacking Capture the Flag team', contact: '', contactLabel: '' },
   writeups: [], members: [], results: []
 }
-mkdirSync(dirname(dataFile), { recursive: true })
+if (!readOnly) mkdirSync(dirname(dataFile), { recursive: true })
 let db = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) : seed
 
 let queue = Promise.resolve()
@@ -72,6 +73,7 @@ function cookie(req, token, seconds) {
 
 const misses = new Map()
 function login(req, attempt) {
+  if (readOnly) throw new Refusal(503, 'Editing is off on this host because it has no storage.')
   const who = req.socket.remoteAddress
   const recent = (misses.get(who) || []).filter(t => t > Date.now() - 15 * 60 * 1000)
   if (recent.length >= 10) throw new Refusal(429, 'Too many wrong passwords. Try again in 15 minutes.')
