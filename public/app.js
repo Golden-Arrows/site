@@ -69,6 +69,13 @@ function crew(members) {
     const found = trades.filter(([, match]) => match.test(member.plays || '')).map(([name]) => home[name] || name)
     for (const skill of new Set(found.length ? found : ['misc'])) (teams[skill] ||= []).push(member)
   }
+  const chiefs = members.filter(member => member.badge === 'Chief of Staff')
+  document.getElementById('chief').hidden = !chiefs.length
+  document.getElementById('chief-list').replaceChildren(...chiefs.map(member => {
+    const item = el('li')
+    item.append(card({ ...member, role: member.badge }))
+    return item
+  }))
   for (const spot of document.querySelectorAll('[data-skill]')) {
     const names = teams[spot.dataset.skill] || []
     spot.replaceChildren(...names.map(member => {

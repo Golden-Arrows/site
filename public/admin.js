@@ -38,7 +38,7 @@ const kinds = {
   },
   members: {
     label: 'Team', one: 'member', name: 'handle', detail: m => m.plays,
-    fields: [['handle', 'Name or handle'], ['role', 'Role (optional)'], ['plays', 'What they solve', 'wide skills'], ['url', 'Link (optional, a GitHub profile also gives the picture)', 'url'], ['photo', 'Picture link (optional)', 'url']],
+    fields: [['handle', 'Name or handle'], ['role', 'Role (optional)'], ['badge', 'Royal badge (optional)', ['Chief of Staff']], ['plays', 'What they solve', 'skills'], ['url', 'Link (optional, a GitHub profile also gives the picture)', 'url'], ['photo', 'Picture link (optional)', 'url']],
     fresh: () => ({})
   },
   results: {
