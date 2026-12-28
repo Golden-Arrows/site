@@ -25,7 +25,7 @@ const sessionKey = createHash('sha256').update(`${password}|${process.env.SESSIO
 
 const fields = {
   writeups: { title: 120, event: 120, category: 40, difficulty: 20, points: 20, link: 'url', author: 80, date: 'date', body: 200000, draft: 'boolean' },
-  members: { handle: 60, plays: 120, url: 'url' },
+  members: { handle: 60, role: 60, plays: 120, url: 'url', photo: 'url' },
   results: { event: 120, place: 60, date: 'date', url: 'url' },
   site: { headline: 80, intro: 240, contact: 'url', contactLabel: 40 }
 }

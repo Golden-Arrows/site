@@ -45,6 +45,24 @@ const medal = place => {
 const writeup = w => box(`/writeups/${w.slug}`, 'tile', ribbons(w.category), el('small', '', list(w.category, w.difficulty && w.difficulty.toLowerCase())), el('strong', '', w.title), el('span', 'from', list(w.event, w.points && `${w.points} points`, w.author && `by ${w.author}`)), el('span', 'when', nice(w.date)))
 const home = { api: 'web', malware: 'reverse', network: 'forensics', osint: 'misc', cloud: 'misc' }
 
+function portrait(member) {
+  const frame = el('span', 'face', [...member.handle.replace(/^\W+/, '')][0]?.toUpperCase() || '?')
+  frame.setAttribute('aria-hidden', 'true')
+  const github = /^https:\/\/github\.com\/([\w-]+)\/?$/.exec(member.url || '')
+  const source = member.photo || (github && `https://github.com/${github[1]}.png?size=240`)
+  if (source) {
+    const image = el('img')
+    image.alt = ''
+    image.loading = 'lazy'
+    image.addEventListener('error', () => image.remove())
+    image.src = source
+    frame.append(image)
+  }
+  return frame
+}
+
+const card = member => box(member.url, 'mate', portrait(member), el('strong', '', member.handle), ...(member.role ? [el('small', '', member.role)] : []))
+
 function crew(members) {
   const teams = {}
   for (const member of members) {
@@ -55,7 +73,7 @@ function crew(members) {
     const names = teams[spot.dataset.skill] || []
     spot.replaceChildren(...names.map(member => {
       const item = el('li')
-      item.append(box(member.url, '', member.handle))
+      item.append(card(member))
       return item
     }))
     if (!names.length) spot.append(el('li', 'open', 'Open spot'))

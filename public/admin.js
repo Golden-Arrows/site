@@ -38,7 +38,7 @@ const kinds = {
   },
   members: {
     label: 'Team', one: 'member', name: 'handle', detail: m => m.plays,
-    fields: [['handle', 'Handle'], ['plays', 'What they solve', 'skills'], ['url', 'Link (optional)', 'wide url']],
+    fields: [['handle', 'Name or handle'], ['role', 'Role (optional)'], ['plays', 'What they solve', 'wide skills'], ['url', 'Link (optional, a GitHub profile also gives the picture)', 'url'], ['photo', 'Picture link (optional)', 'url']],
     fresh: () => ({})
   },
   results: {
@@ -185,7 +185,7 @@ function field([name, label, type = '']) {
   }
   const input = el('input', { id, name, type: type.includes('date') ? 'date' : 'text', value })
   if (type.includes('url')) input.placeholder = 'https://'
-  if (type === 'skills') input.placeholder = 'web, crypto, pwn, reverse, forensics, misc'
+  if (type.includes('skills')) input.placeholder = 'web, crypto, pwn, reverse, forensics, misc'
   return el('div', { className: `field ${type.includes('wide') ? 'wide' : ''}` }, tag, input)
 }
 
